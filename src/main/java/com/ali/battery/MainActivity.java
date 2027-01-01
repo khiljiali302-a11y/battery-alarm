@@ -213,3 +213,20 @@ public class MainActivity extends Activity {
             p.setColor(Color.WHITE);
             p.setTextSize(r * 0.34f);
             p.setTextAlign(Paint.Align.CENTER);
+            p.setTypeface(Typeface.DEFAULT_BOLD);
+            p.setShadowLayer(30, 0, 0, a);
+            c.drawText(active ? "OFF" : "ON", x, y - (p.ascent() + p.descent()) / 2, p);
+            p.clearShadowLayer();
+            postInvalidateOnAnimation();
+        }
+
+        private void ring(Canvas c, float x, float y, float radius,
+                          float width, int color, int alpha) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(width);
+            p.setColor(color);
+            p.setAlpha(alpha);
+            c.drawCircle(x, y, radius, p);
+        }
+    }
+}
